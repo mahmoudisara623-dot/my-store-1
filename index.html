@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;background:#f1f8f2;font-family:Arial;color:#173321;padding:15px}
+header{background:#176b35;color:white;padding:25px;border-radius:20px;text-align:center}
+h2{margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:22px 8px;border-radius:16px;text-align:center;cursor:pointer}
+.card span{font-size:30px}
+.card b{display:block;margin-top:10px}
+button{background:#238b45;color:white;border:0;padding:12px;border-radius:12px;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ My Store</h1>
+<p>متجرك الرقمي 💚</p>
+</header>
+<h2>أقسام المتجر</h2>
+<div class="grid">
+<div class="card" onclick="show('الأرقام الكاملة')">📱<b>الأرقام الكاملة</b></div>
+<div class="card" onclick="show('التأسيسات')">🏗️<b>التأسيسات</b></div>
+<div class="card" onclick="show('الفروع')">🌿<b>الفروع</b></div>
+<div class="card" onclick="show('اليوزرات')">👤<b>اليوزرات</b></div>
+</div>
+<h2 id="title">مرحباً بك</h2>
+<div id="products"></div>
+<script>
+if(window.Telegram?.WebApp){
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+}
+function show(name){
+document.getElementById('title').innerText=name;
+document.getElementById('products').innerHTML=
+'<div class="card">لا توجد منتجات مضافة حالياً</div>';
+}
+</script>
+</body>
+</html>
